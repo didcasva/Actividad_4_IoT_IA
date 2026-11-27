@@ -164,10 +164,16 @@
     }
   },
   "pending": [
-    "Publish/integrate the final GitHub delivery.",
     "Complete controlled live movement_suave and agitacion tests.",
     "Rehearse the complete flow with current firmwares.",
     "Select public screenshots of dashboard, database, real MCP call/answer and Discord.",
     "Perform class demonstration and prepare the three-minute pitch."
-  ]
+  ],
+  "github_publication": {
+    "status": "published",
+    "url": "https://github.com/didcasva/Actividad_4_IoT_IA",
+    "visibility": "public",
+    "default_branch": "codex/taller4-entrega",
+    "initial_commit": "552aa482152fccf986f60693aef61457606fbb18"
+  }
 }

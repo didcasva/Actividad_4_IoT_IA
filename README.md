@@ -2,7 +2,7 @@
 
 Prototipo académico de monitoreo de condiciones ambientales, movimiento e imágenes de ampolletas. Una **ESP32-S3** procesa el DHT11 y el MPU-6050; una **ESP32-CAM con OV2640** ejecuta detección de imágenes. Las inferencias se calculan en las placas y sus resultados se consultan por MCP y se publican en AWS para visualización, almacenamiento y notificaciones en Discord.
 
-**[Abrir dashboard del Taller 4](http://ruta-salud-a3-023513628016-us-east-1.s3-website-us-east-1.amazonaws.com/actividad4/index.html)** · [Arquitectura](docs/arquitectura.md) · [Resultados y matrices](docs/resultados.md) · [Reproducción](docs/reproduccion.md) · [Estado de la entrega](docs/entrega.md)
+**[Repositorio en GitHub](https://github.com/didcasva/Actividad_4_IoT_IA)** · **[Abrir dashboard del Taller 4](http://ruta-salud-a3-023513628016-us-east-1.s3-website-us-east-1.amazonaws.com/actividad4/index.html)** · [Arquitectura](docs/arquitectura.md) · [Resultados y matrices](docs/resultados.md) · [Reproducción](docs/reproduccion.md) · [Estado de la entrega](docs/entrega.md)
 
 ## Caso de uso
 
@@ -134,7 +134,6 @@ Guías técnicas: [ambiente](docs/ambiente-dht11.md), [movimiento](docs/movimien
 
 ## Pendientes de cierre
 
-- Publicar o integrar esta versión del Taller 4 en el destino GitHub elegido y comprobar su contenido.
 - Completar las acciones controladas en vivo de movimiento suave/agitación y el ensayo conjunto con las versiones actuales.
 - Seleccionar las capturas públicas de la demostración, incluida una consulta MCP con su llamada y respuesta real.
 - Realizar la demostración completa en clase y preparar el pitch de tres minutos.

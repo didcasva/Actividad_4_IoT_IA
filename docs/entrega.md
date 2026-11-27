@@ -10,7 +10,7 @@ Estado documental al **27/11/2026**. Esta lista distingue implementación, evide
 - [x] Inconvenientes y soluciones: [bitácora resumida](problemas-y-soluciones.md).
 - [x] Resultados con métricas, matrices y alcance de los ensayos: [resultados](resultados.md).
 - [x] Conclusiones: [README](../README.md).
-- [ ] Publicar o integrar la carpeta en GitHub y verificar el enlace de entrega y el contenido publicado.
+- [x] Repositorio público creado y archivos publicados: [didcasva/Actividad_4_IoT_IA](https://github.com/didcasva/Actividad_4_IoT_IA). Rama predeterminada: `codex/taller4-entrega`; commit inicial local/remoto coincidente.
 
 La infraestructura de mediciones y su API se reutilizan de la actividad 3. Sus identificadores están en `deploy/`; este repositorio no incluye un aprovisionamiento completo desde cero. Los exports privados y los datos originales no se publican: sus versiones, hashes y acceso requerido se explican en [modelos](../models/README.md).
 
