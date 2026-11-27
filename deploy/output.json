@@ -1,0 +1,19 @@
+{
+  "TableName": "ruta-salud-a3-readings",
+  "FunctionName": "ruta-salud-a3-api",
+  "IotEndpoint": "ag94udc68l6yb-ats.iot.us-east-1.amazonaws.com",
+  "ApiUrl": "https://1sw790fioa.execute-api.us-east-1.amazonaws.com/prod",
+  "BucketName": "ruta-salud-a3-023513628016-us-east-1",
+  "DeviceId": "esp32_01",
+  "WebsiteUrl": "http://ruta-salud-a3-023513628016-us-east-1.s3-website-us-east-1.amazonaws.com",
+  "PolicyName": "ruta-salud-a3-device",
+  "DataTopic": "ruta-salud-a3/esp32_01/telemetry",
+  "ActuatorTopic": "ruta-salud-a3/esp32_01/actuator",
+  "ThingName": "ruta-salud-a3-esp32",
+  "RuleName": "SaveReadings_hAHpSYT8fewX",
+  "AccountId": "023513628016",
+  "Region": "us-east-1",
+  "StackName": "ruta-salud-a3",
+  "DashboardPrefix": "actividad4/",
+  "DashboardUrl": "http://ruta-salud-a3-023513628016-us-east-1.s3-website-us-east-1.amazonaws.com/actividad4/index.html"
+}

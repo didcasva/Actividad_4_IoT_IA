@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "documented_on": "2026-11-27",
+  "timezone": "America/Bogota",
+  "scope": "Selected historical evidence; documentation preparation does not rerun hardware tests. No credentials, raw photos or raw sensor datasets are included.",
+  "active_deployment": {
+    "status": "installed_and_verified_for_demo",
+    "model_version": 6,
+    "project_id": 1174166,
+    "impulse_id": 5,
+    "deployment_version": 2,
+    "precision": "float32",
+    "threshold": 0.2,
+    "camera_firmware": "ruta-salud-camera-wifi-v12-uxga-fomo-r3-f32-espnow",
+    "sensor_firmware": "ruta-salud-sensors-v10-mcp-alarms-ampoule-r3-f32-espnow",
+    "source": {
+      "path": ".secrets/ampoule-demo-deployment.json",
+      "sha256": "1bec2198e50fac5c73c5446ea89d03ec923b6d25d33d139be7e19a84ca67983e"
+    }
+  },
+  "motion": {
+    "project_id": 1175229,
+    "training_round": 2,
+    "test_recordings": 3,
+    "test_windows": 153,
+    "overlapping_test_windows": true,
+    "rows": [
+      "agitacion",
+      "movimiento_suave",
+      "reposo"
+    ],
+    "columns": [
+      "agitacion",
+      "movimiento_suave",
+      "reposo",
+      "uncertain"
+    ],
+    "threshold": 0.6,
+    "int8": {
+      "accuracy_pct": 91.5,
+      "correct_windows": 140,
+      "confusion_counts": [
+        [
+          51,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          38,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          51,
+          0
+        ]
+      ],
+      "weighted_precision": 0.94,
+      "weighted_recall": 0.92,
+      "weighted_f1": 0.92,
+      "auc": 1.0
+    },
+    "source": {
+      "path": ".secrets/motion-model-round2-evaluation.json",
+      "sha256": "6e2198a9c48443f5deab1015b40dc16b220f19559cfc886bf8b2658170b4df54"
+    },
+    "limits": [
+      "Only three independent test recordings. Windows overlap.",
+      "Live controlled movement_suave and agitacion checks remain pending."
+    ]
+  },
+  "image": {
+    "application_model_version": 6,
+    "precision": "float32",
+    "threshold": 0.2,
+    "training_images": 138,
+    "testing_images": 30,
+    "test": {
+      "support": 30,
+      "class_names": [
+        "_background",
+        "Ampolla",
+        "Ampolla_rota"
+      ],
+      "confusion_matrix": [
+        [
+          4273,
+          10,
+          5
+        ],
+        [
+          4,
+          20,
+          0
+        ],
+        [
+          1,
+          0,
+          7
+        ]
+      ],
+      "non_background": {
+        "precision": 0.6428571428571429,
+        "recall": 0.84375,
+        "f1": 0.7297297297297298
+      }
+    },
+    "controlled_runtime": {
+      "positive_frames": 3,
+      "positive_matches": 3,
+      "negative_frames": 3,
+      "negative_matches": 3,
+      "espnow_matches": 6,
+      "mean_inference_seconds": 3.9583513333333333
+    },
+    "other_empty_demo_check": {
+      "correct": 0,
+      "total": 5
+    },
+    "source": {
+      "path": ".secrets/ampoule-retraining-r1/round3-evaluation-metrics.json",
+      "sha256": "b76e6766b6c2f50dd4ba2aab54cfb73a0adb33f88a7800a9fab4d839b16dacf9"
+    },
+    "runtime_source": {
+      "path": ".secrets/ampoule-retraining-r1/status.json",
+      "sha256": "2e082ace75793f7c3f573f9def1beea6b4df6b13e31932a664c44f2644f96ba4"
+    },
+    "limits": [
+      "Threshold and precision selected using demonstration checks; this is not a final independent selection test.",
+      "FOMO confusion counts include background and are not one decision per image.",
+      "False positives persist outside the controlled setup; no field accuracy claim."
+    ]
+  },
+  "mcp_sensor_concurrency": {
+    "firmware_scope": "S3 v8, historical integration test",
+    "status": "passed",
+    "mcp_calls": 207,
+    "overlap_device_clock_ms": 28773,
+    "sensor_metrics": {
+      "samples": 3001,
+      "measured_hz": 99.99998333333612,
+      "sequence_gaps": 0,
+      "dht_new_valid_reads": 12
+    },
+    "source": {
+      "path": ".secrets/mcp-concurrent-verification.json",
+      "sha256": "116080eea777f66f1d6c639ba6e8533443c6dbd4e37e6423969e06cdf50e3f39"
+    }
+  },
+  "discord_visual_deployment": {
+    "status": "deployed",
+    "configuration_preserved": true,
+    "alarm_policy_unchanged": true,
+    "unit_tests_passed": 15,
+    "api_history_read_verified": true,
+    "format": "discord_rich_embeds_v1",
+    "source": {
+      "path": ".secrets/discord-visual-status.json",
+      "sha256": "abffa1a5e0334a6385fece2222b37cfbaaee640f3079793c1d21211961a1c9c1"
+    }
+  },
+  "pending": [
+    "Publish/integrate the final GitHub delivery.",
+    "Complete controlled live movement_suave and agitacion tests.",
+    "Rehearse the complete flow with current firmwares.",
+    "Select public screenshots of dashboard, database, real MCP call/answer and Discord.",
+    "Perform class demonstration and prepare the three-minute pitch."
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "TableName": "ruta-salud-a4-alarms",
+  "FunctionName": "ruta-salud-a4-discord",
+  "RuleName": "RutaSaludActividad4Alarmas",
+  "AlarmsUrl": "https://1sw790fioa.execute-api.us-east-1.amazonaws.com/prod/alarms"
+}

@@ -1,0 +1,35 @@
+# Credenciales, evidencia original y respaldos privados
+/.secrets/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+
+# Entornos, compilaciones y archivos temporales
+/.build/
+/.venv/
+/tmp/
+__pycache__/
+*.py[cod]
+firmware/**/credentials.h
+firmware/**/link_keys.h
+firmware/**/aws_device.h
+firmware/**/mcp_access.h
+firmware/**/build/
+
+# Bibliotecas generadas desde exports verificados; RutaSaludLink sí se versiona
+firmware/libraries/RutaSaludAmpouleV5/
+firmware/libraries/RutaSaludAmpouleDemoR3/
+firmware/libraries/RutaSaludMotion/
+
+# Material original y fotografías sin seleccionar para publicación
+/captura_imagen_ampolletas-*.zip
+/Ampolleta o medicamento/
+/WhatsApp Image*.jpeg
+/Actividad 4 2026-2.pdf
+
+# Archivos del sistema
+Thumbs.db
+.DS_Store

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ruta Salud · Sensores e inteligencia en el borde</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script><script src="static/chart.umd.min.js" defer></script>
+  <script src="data.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+  <header><a href="index.html" class="brand">RUTA <b>SALUD</b><span>Observatorio de transporte</span></a><span class="edition">ACTIVIDAD 04 · IoT + IA</span></header>
+  <main>
+    <div class="intro"><div><p class="eyebrow">MEDICIONES REALES · INFERENCIA EN LOS DISPOSITIVOS</p><h1>Una mirada al ambiente<br>y al movimiento.</h1><p class="lede">Lecturas del DHT11 y MPU-6050, con análisis ambiental, de movimiento y de ampolletas.</p></div><div class="connection"><span id="connectionBadge" class="badge neutral">Comprobando recepción</span><p id="lastReceived">Esperando la primera consulta…</p><button id="refresh" class="secondary" type="button">Actualizar ahora ↻</button></div></div>
+    <p id="status" role="status" aria-live="polite">Consultando las mediciones…</p>
+    <section class="sensors" aria-label="Última medición recibida">
+      <article class="metric"><span class="eyebrow">TEMPERATURA</span><div><strong id="temperature">—</strong><span class="unit">°C</span></div><p>DHT11 · <span id="temperatureTime">Sin lectura reciente</span></p></article>
+      <article class="metric"><span class="eyebrow">HUMEDAD RELATIVA</span><div><strong id="humidity">—</strong><span class="unit">%RH</span></div><p>Medición del aire alrededor del sensor</p></article>
+      <article class="metric provenance"><span class="eyebrow">ÚLTIMA PUBLICACIÓN</span><strong id="publishedTime" class="date-value">—</strong><p id="device">ESP32-S3 · esperando datos</p><p id="eventId" class="muted">—</p></article>
+    </section>
+    <div class="section-title"><h2>Lo que interpretan los modelos</h2><span>Resultados calculados en el ESP32</span></div>
+    <section class="models" aria-label="Predicciones de los tres modelos">
+      <article class="model"><div class="model-heading"><span class="number">01</span><h3>Ambiente</h3></div><span id="environmentLabel" class="prediction neutral">Sin dato reciente</span><p id="environmentDetail">Esperando una predicción ambiental válida.</p><p class="explanation">«Atípico» indica diferencia frente al ambiente aprendido. El score expresa distancia, no probabilidad.</p></article>
+      <article class="model"><div class="model-heading"><span class="number">02</span><h3>Movimiento</h3></div><span id="motionLabel" class="prediction neutral">Sin dato reciente</span><p id="motionDetail">Esperando una ventana del MPU-6050.</p><div id="motionProbabilities" class="probabilities"></div><p class="explanation">Ventanas de 2 segundos · reposo, movimiento suave o agitación.</p></article>
+      <article class="model"><div class="model-heading"><span class="number">03</span><h3>Ampolletas</h3></div><span id="imageLabel" class="prediction neutral">Sin análisis reciente</span><p id="imageDetail">Esperando un resultado de la ESP32-CAM.</p><p id="imageTime" class="muted">—</p><p class="explanation">Corresponde a la última imagen analizada. Las fotografías permanecen en la red local.</p></article>
+    </section>
+    <div class="section-title"><h2>Alarmas y notificaciones</h2><span>Confirmadas por varias predicciones</span></div>
+    <section id="alarmCards" class="models" aria-label="Estado de las alarmas"></section>
+    <p class="muted">Un aviso por episodio y una espera mínima de cinco minutos entre nuevas alertas de cada tipo. Los datos vencidos no se interpretan como recuperación.</p>
+    <section class="history"><div class="section-title"><h3>Avisos enviados a Discord</h3><span id="alarmDeliveryStatus" role="status">Consultando entregas…</span></div><div class="table-scroll"><table><thead><tr><th>Fecha</th><th>Modelo</th><th>Evento</th><th>Entrega</th></tr></thead><tbody id="alarmRows"></tbody></table></div></section>
+    <section class="imu-panel"><div><p class="eyebrow">MPU-6050 · ÚLTIMA MUESTRA</p><h2>Seis ejes, un mismo instante.</h2><p id="imuTime" class="muted">Esperando datos del acelerómetro y giroscopio.</p></div><div class="vectors"><div><h3>Aceleración <small>m/s²</small></h3><p id="accel">X — · Y — · Z —</p></div><div><h3>Velocidad angular <small>rad/s</small></h3><p id="gyro">X — · Y — · Z —</p></div></div></section>
+    <div class="section-title history-title"><h2>El recorrido de las mediciones</h2><span>Histórico almacenado en AWS</span></div>
+    <section class="filters" aria-label="Filtrar histórico"><label>Desde<input id="start" type="datetime-local"></label><label>Hasta<input id="end" type="datetime-local"></label><button id="apply" type="button">Aplicar fechas</button><button id="clear" class="secondary" type="button">Limpiar</button><button id="export" class="secondary" type="button">Descargar CSV ↓</button></section>
+    <p id="periodStatus" class="muted">La consulta incluye hasta 500 publicaciones de la actividad 4. Horarios de Colombia (UTC−5).</p>
+    <section class="charts"><article><h3>Temperatura <small>°C</small></h3><div><canvas id="temperatureChart" aria-label="Histórico de temperatura"></canvas></div></article><article><h3>Humedad <small>%RH</small></h3><div><canvas id="humidityChart" aria-label="Histórico de humedad"></canvas></div></article></section>
+    <section class="history"><div class="section-title"><h2>Lecturas y predicciones</h2><span>Hasta 200 filas · el CSV incluye todo el período consultado</span></div><div class="table-scroll"><table><thead><tr><th>Fecha</th><th>Temperatura</th><th>Humedad</th><th>Ambiente</th><th>Score</th><th>Movimiento</th><th>Ampolletas</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+    <footer><b>RUTA SALUD</b><span>Procesamiento local en ESP32 · IoT Core → DynamoDB → API → Dashboard</span><p>Prototipo académico. Los modelos describen el ensayo y no determinan la conservación o seguridad de un medicamento.</p></footer>
+  </main>
+</body></html>

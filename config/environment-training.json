@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "model_type": "regularized_gaussian_novelty_detector",
+  "features": ["temperature_c", "humidity_pct"],
+  "training_label": "habitual",
+  "minimum_training_readings": 60,
+  "regularization_std": [0.2, 1.0],
+  "nominal_tail_fraction": 0.01,
+  "decision_rule": "mahalanobis_squared > -2*ln(nominal_tail_fraction)",
+  "parameters_selected_before_heldout_evaluation": true,
+  "note": "Regularization values are engineering hyperparameters in C and percentage points RH, not sensor accuracy claims or pharmaceutical conservation limits. The nominal tail fraction assumes a bivariate Gaussian; it is not measured accuracy or calibrated confidence."
+}
